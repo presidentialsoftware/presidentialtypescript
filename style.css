@@ -84,6 +84,7 @@ header {
   cursor: url('magnifying-glass-icon.png'), auto;
   /* Change cursor to magnifying glass */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
 }
 
 /* Add magnifying glass cursor hover */
