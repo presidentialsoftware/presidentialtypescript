@@ -184,66 +184,64 @@
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    // Get all elements with class 'interview-invite'
     const inviteImages = document.querySelectorAll(".interview-invite");
+    let overlay = null;
 
     inviteImages.forEach((image) => {
       image.addEventListener("click", function () {
-        // Check if the image is already expanded
         if (image.classList.contains("expanded")) {
-          collapseImage(image); // Collapse if it's already expanded
+          collapseImage(image);
         } else {
-          // Add overlay background
-          const overlay = document.createElement("div");
+          // Close any previously expanded image
+          const expandedImage = document.querySelector(".interview-invite.expanded");
+          if (expandedImage) {
+            collapseImage(expandedImage);
+          }
+
+          // Create overlay
+          overlay = document.createElement("div");
           overlay.classList.add("overlay");
           document.body.appendChild(overlay);
 
-          // Expand the image and scale to fit the screen
+          // Expand image
           scaleToFitScreen(image);
 
-          // Remove expansion when clicking on the overlay
+          // Clicking overlay closes image
           overlay.addEventListener("click", function () {
             collapseImage(image);
-            overlay.remove(); // Remove the overlay when collapsing
           });
         }
       });
     });
 
-    // Function to scale the image to fit the screen
     function scaleToFitScreen(image) {
       const screenWidth = window.innerWidth;
       const screenHeight = window.innerHeight;
       const imageAspectRatio = image.naturalWidth / image.naturalHeight;
 
-      // Calculate the new width and height for the image to fit within the screen
       let newWidth, newHeight;
 
       if (screenWidth / screenHeight > imageAspectRatio) {
-        // Screen is wider than image aspect ratio, limit by height
-        newHeight = screenHeight * 0.9; // Use 90% of screen height
+        newHeight = screenHeight * 0.9;
         newWidth = newHeight * imageAspectRatio;
       } else {
-        // Screen is narrower than image aspect ratio, limit by width
-        newWidth = screenWidth * 0.9; // Use 90% of screen width
+        newWidth = screenWidth * 0.9;
         newHeight = newWidth / imageAspectRatio;
       }
 
-      // Apply expanded class and set dynamic size
       image.classList.add("expanded");
       image.style.width = `${newWidth}px`;
       image.style.height = `${newHeight}px`;
-      image.style.top = `50%`;
-      image.style.left = `50%`;
-      image.style.position = `fixed`;
-      image.style.zIndex = `1000`;
-      image.style.transform = `translate(-50%, -50%)`;
+      image.style.top = "50%";
+      image.style.left = "50%";
+      image.style.position = "fixed";
+      image.style.zIndex = "1000";
+      image.style.transform = "translate(-50%, -50%)";
     }
 
-    // Function to collapse the image back to its original state
     function collapseImage(image) {
-      // Remove the expanded class and reset inline styles
       image.classList.remove("expanded");
+
       image.style.width = "";
       image.style.height = "";
       image.style.top = "";
@@ -251,6 +249,12 @@
       image.style.position = "";
       image.style.zIndex = "";
       image.style.transform = "";
+
+      // Remove overlay regardless of how the image was closed
+      if (overlay) {
+        overlay.remove();
+        overlay = null;
+      }
     }
   });
 </script>
